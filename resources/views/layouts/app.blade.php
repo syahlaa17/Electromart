@@ -15,13 +15,18 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="font-sans antialiased">
-        <div class="min-h-screen bg-gray-100">
+        <div class="min-h-screen bg-white-100">
             @include('layouts.navigation')
 
+            <!-- <div class="flex justify-center mt-2">
+                <img src="{{ url('logoBasic.png') }}" class="h-40" />
+            </div> -->
             <!-- Page Content -->
             <main>
                 {{ $slot }}
             </main>
+
+            <x-footer />
         </div>
     </body>
 </html>
