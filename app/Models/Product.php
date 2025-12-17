@@ -7,9 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 class Product extends Model
 {
     protected $fillable = [
-        'name',
+        'nama',
         'harga',
         'deskripsi',
-        'foto'
+        'foto',
     ];
 }

@@ -5,9 +5,26 @@
             <h2 class="font-semibold text-xl">Add Product</h2>
         </div>
 
-        <div>
-            <form method="POST" action="{{ route('products.store') }}">
+        <div class="mt-4" x-data="{ imageUrl: '/storage/noimage.png' }">
+            <form enctype="multipart/form-data" method="POST" action="{{ route('products.store') }}" class="flex gap-8">
                 @csrf
+
+            <div class="w-1/2">
+                <img :src="imageUrl" class="rounded-md" />
+            </div> 
+            
+            <div class="w-1/2">
+                 <div class="mt-4">
+                    <x-input-label for="foto" :value="__('Foto')" />
+                    <x-text-input accept="image/*" id="foto" 
+                    class="block mt-1 w-full border p-2" 
+                    type="file" 
+                    name="foto" 
+                    :value="old('foto')" 
+                    required 
+                    @change="imageUrl = URL.createObjectURL($event.target.files[0])"/>
+                    <x-input-error :messages="$errors->get('foto')" class="mt-2" />
+                </div>
 
                 <div class="mt-4">
                     <x-input-label for="nama" :value="__('Nama')" />
@@ -32,6 +49,8 @@
                         {{ __('Submit') }}
                 </x-primary-button>
                 </div>
+            </div>
+
             </form>
         </div>
 </div>
